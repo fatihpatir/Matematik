@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="lavender">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#8b5cf6">
+  <meta name="description" content="Matematik Ustası - Gökçe'nin Matematik Dünyası. İlkokul çocukları için eğlenceli, çevrimdışı, kişiselleştirilebilir çarpım tablosu ve matematik PWA uygulaması.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Matematik Ustası">
+  <title>Matematik Ustası — Gökçe'nin Matematik Dünyası</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Tema Dekoratif Arka Plan Katmanı -->
+  <div class="theme-decor" aria-hidden="true" id="themeDecor"></div>
+
+  <div class="app-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="app-header">
+      <div class="header-left">
+        <button type="button" id="btnBackHome" class="icon-btn back-btn hidden" aria-label="Ana ekrana dön">
+          <span aria-hidden="true">←</span>
+          <span class="btn-label">Ana Ekran</span>
+        </button>
+        <div class="brand-wrap" id="brandHomeTrigger">
+          <img src="./icons/icon-192.png" alt="Matematik Ustası ikonu" class="brand-logo" width="44" height="44">
+          <div class="brand-text">
+            <h1 class="brand-title">MATEMATİK USTASI</h1>
+            <p class="brand-subtitle" id="headerSubtitle">Gökçe'nin Matematik Dünyası</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="star-pill" title="Toplam kazanılan yıldız" aria-label="Toplam yıldız">
+          <span class="star-icon" aria-hidden="true">⭐</span>
+          <span id="headerStars">0</span>
+        </div>
+        <button type="button" id="btnSoundToggle" class="icon-btn" aria-label="Sesi aç veya kapat" aria-pressed="false" title="Ses">
+          <span id="soundIcon" aria-hidden="true">🔇</span>
+        </button>
+        <button type="button" id="btnOpenSettings" class="icon-btn" aria-label="Ayarlar" title="Ayarlar">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+        <button type="button" id="btnOpenAbout" class="icon-btn info-btn" aria-label="Uygulama hakkında" title="Hakkında">
+          <span aria-hidden="true">i</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main id="appMain" class="app-main">
+      <!-- 1. ANA EKRAN -->
+      <section id="view-home" class="view active" aria-label="Ana Ekran">
+        <div class="hero-card">
+          <div class="hero-mascot-col">
+            <div class="mascot-stage" id="homeMascotStage">
+              <div class="owl-wrapper" id="homeOwl" aria-hidden="true"></div>
+              <div class="speech-bubble">
+                <p id="homeGreeting" class="greeting-text">Merhaba Gökçe! Bugün kaç yıldız kazanacaksın?</p>
+                <p class="slogan-text">Eğlenerek öğren, öğrenerek güçlen!</p>
+              </div>
+            </div>
+            <div class="daily-pill-row">
+              <span class="info-chip" id="dailySummaryChip">📅 Bugün: 0 soru · 0 doğru</span>
+              <span class="info-chip" id="bestStreakChip">🏆 Süreli Rekor: 0</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-col">
+            <button type="button" id="btnHeroStart" class="cta-start-btn">
+              <span class="cta-icon" aria-hidden="true">🚀</span>
+              <span class="cta-texts">
+                <strong>OYUNA BAŞLA</strong>
+                <small>Hemen çarpım alıştırması yap!</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Öncelikli Çarpım Tablosu Bölümleri -->
+        <div class="section-heading-row">
+          <h2 class="section-heading">Çarpım Tablosu Macerası</h2>
+        </div>
+
+        <div class="main-cards-grid">
+          <button type="button" class="menu-card card-learn" data-nav="learn">
+            <span class="card-emoji" aria-hidden="true">📖</span>
+            <span class="card-title">TABLOLARI ÖĞREN</span>
+            <span class="card-desc">1'den 10'a çarpım tablolarını keşfet</span>
+          </button>
+
+          <button type="button" class="menu-card card-practice" data-nav="practice">
+            <span class="card-emoji" aria-hidden="true">🎯</span>
+            <span class="card-title">ALIŞTIRMA YAP</span>
+            <span class="card-desc">Soruları çöz, yıldızları topla</span>
+          </button>
+
+          <button type="button" class="menu-card card-race" data-nav="race">
+            <span class="card-emoji" aria-hidden="true">⏱️</span>
+            <span class="card-title">SÜRELİ YARIŞ</span>
+            <span class="card-desc">60 saniyede rekorunu kır!</span>
+          </button>
+
+          <button type="button" class="menu-card card-mistakes" data-nav="mistakes">
+            <span class="card-emoji" aria-hidden="true">🧩</span>
+            <span class="card-title">EKSİKLERİMİ ÇALIŞ</span>
+            <span class="card-desc">Zorlandığın işlemleri güçlendir</span>
+            <span class="card-badge hidden" id="homeMistakeBadge">0</span>
+          </button>
+
+          <button type="button" class="menu-card card-achievements" data-nav="achievements">
+            <span class="card-emoji" aria-hidden="true">🏅</span>
+            <span class="card-title">BAŞARILARIM</span>
+            <span class="card-desc">Rozetler ve gelişim durumun</span>
+          </button>
+        </div>
+
+        <!-- Yardımcı Matematik Etkinlikleri -->
+        <div class="other-activities-box">
+          <h2 class="other-heading">DİĞER MATEMATİK ETKİNLİKLERİ</h2>
+          <div class="other-grid">
+            <button type="button" class="mini-activity-btn" data-activity="addition">
+              <span class="mini-icon" aria-hidden="true">➕</span>
+              <span>Toplama</span>
+            </button>
+            <button type="button" class="mini-activity-btn" data-activity="subtraction">
+              <span class="mini-icon" aria-hidden="true">➖</span>
+              <span>Çıkarma</span>
+            </button>
+            <button type="button" class="mini-activity-btn" data-activity="division">
+              <span class="mini-icon" aria-hidden="true">➗</span>
+              <span>Bölme</span>
+            </button>
+            <button type="button" class="mini-activity-btn" data-activity="logic">
+              <span class="mini-icon" aria-hidden="true">🧠</span>
+              <span>Mantık</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TABLOLARI ÖĞREN -->
+      <section id="view-learn" class="view" aria-label="Tabloları Öğren">
+        <div class="view-top-bar">
+          <div>
+            <h2 class="view-title">📖 Çarpım Tablolarını Öğren</h2>
+            <p class="view-subtitle">Bir tablo seç, satırlara dokunarak incele ve sesli dinle!</p>
+          </div>
+          <button type="button" id="btnPracticeSelectedTable" class="secondary-action-btn">
+            🎯 Bu Tabloyu Alıştır
+          </button>
+        </div>
+
+        <div id="learnTableSelector" class="table-chips-row" role="tablist" aria-label="Çarpım tablosu seçimi"></div>
+
+        <div class="learn-layout">
+          <div id="learnRowsGrid" class="learn-rows-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. ALIŞTIRMA EKRANI (Çarpım, Eksikler ve Diğer Etkinlikler) -->
+      <section id="view-practice" class="view" aria-label="Alıştırma Ekranı">
+        <div class="view-top-bar practice-top-bar">
+          <div>
+            <h2 class="view-title" id="practiceTitle">🎯 Çarpım Alıştırması</h2>
+            <p class="view-subtitle" id="practiceSubtitle">Doğru cevabı seç ve yıldız kazan!</p>
+          </div>
+
+          <div class="practice-controls-bar" id="multiplicationControls">
+            <div class="segmented-group" role="group" aria-label="Soru Modu">
+              <button type="button" class="seg-btn active" data-pmode="all">Tüm Tablolar</button>
+              <button type="button" class="seg-btn" data-pmode="table">Seçilen Tablo</button>
+              <button type="button" class="seg-btn" data-pmode="mixed">Karışık Sorular</button>
+            </div>
+            <select id="practiceTableSelect" class="inline-select hidden" aria-label="Çalışılacak tablo">
+              <option value="1">1'ler Tablosu</option>
+              <option value="2">2'ler Tablosu</option>
+              <option value="3">3'ler Tablosu</option>
+              <option value="4">4'ler Tablosu</option>
+              <option value="5">5'ler Tablosu</option>
+              <option value="6">6'lar Tablosu</option>
+              <option value="7">7'ler Tablosu</option>
+              <option value="8">8'ler Tablosu</option>
+              <option value="9">9'lar Tablosu</option>
+              <option value="10">10'lar Tablosu</option>
+            </select>
+            <button type="button" id="btnToggleInputMode" class="mode-pill-btn" title="Cevap yöntemini değiştir">
+              ⌨️ Cevap Yöntemi: <strong id="currentInputModeLabel">4 Seçenek</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <div class="game-sidebar">
+            <div class="mini-mascot-card">
+              <div class="owl-wrapper owl-small" id="practiceOwl" aria-hidden="true"></div>
+              <div class="speech-bubble speech-compact">
+                <p id="practiceMascotMsg">Haydi, matematik ustası olalım!</p>
+              </div>
+            </div>
+            <div class="session-stats-card">
+              <div class="stat-mini">
+                <span>Bu Oturum</span>
+                <strong id="sessionScoreLabel">0 / 0</strong>
+              </div>
+              <div class="stat-mini">
+                <span>Seri</span>
+                <strong id="sessionStreakLabel">🔥 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-stage">
+            <div class="question-card" id="practiceQuestionCard">
+              <span class="question-tag" id="questionTag">Çarpma</span>
+              <div class="question-prompt" id="questionPrompt">7 × 8 = ?</div>
+              <p class="question-hint hidden" id="questionHint"></p>
+            </div>
+
+            <!-- 4 Seçenekli Cevap Alanı -->
+            <div id="mcOptionsGrid" class="options-grid" role="group" aria-label="Cevap seçenekleri"></div>
+
+            <!-- Cevap Yazma Modu Alanı -->
+            <div id="writeModePanel" class="write-panel hidden">
+              <div class="write-display-row">
+                <input type="text" id="writeAnswerInput" class="write-answer-input" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="?" aria-label="Cevabını yaz">
+                <button type="button" id="btnSubmitWrite" class="submit-write-btn">Kontrol Et ✓</button>
+              </div>
+              <div class="numpad-grid" aria-label="Sayı tuş takımı">
+                <button type="button" class="num-key" data-num="1">1</button>
+                <button type="button" class="num-key" data-num="2">2</button>
+                <button type="button" class="num-key" data-num="3">3</button>
+                <button type="button" class="num-key" data-num="4">4</button>
+                <button type="button" class="num-key" data-num="5">5</button>
+                <button type="button" class="num-key" data-num="6">6</button>
+                <button type="button" class="num-key" data-num="7">7</button>
+                <button type="button" class="num-key" data-num="8">8</button>
+                <button type="button" class="num-key" data-num="9">9</button>
+                <button type="button" class="num-key num-action" data-num="clear">Temizle</button>
+                <button type="button" class="num-key" data-num="0">0</button>
+                <button type="button" class="num-key num-action" data-num="back">⌫</button>
+              </div>
+            </div>
+
+            <!-- Geri Bildirim Çubuğu -->
+            <div id="practiceFeedback" class="feedback-banner hidden" role="status" aria-live="polite">
+              <span id="feedbackText"></span>
+              <button type="button" id="btnNextQuestion" class="next-q-btn">Sonraki Soru →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SÜRELİ YARIŞ -->
+      <section id="view-race" class="view" aria-label="Süreli Yarış">
+        <!-- Başlangıç Ekranı -->
+        <div id="raceIntroPanel" class="center-panel-card">
+          <div class="owl-wrapper owl-medium" id="raceOwl" aria-hidden="true"></div>
+          <h2 class="panel-title">⏱️ 60 Saniye Süreli Yarış</h2>
+          <p class="panel-desc">Süre başladığında sorular arka arkaya gelecek. Her doğru cevap <strong>10 puan</strong> ve yıldız kazandırır!</p>
+          <div class="race-record-box">
+            <span>🏆 En Yüksek Puanın:</span>
+            <strong id="raceIntroHighScore">0</strong>
+          </div>
+          <button type="button" id="btnStartRace" class="cta-start-btn compact-cta">
+            <span class="cta-icon" aria-hidden="true">⚡</span>
+            <span class="cta-texts">
+              <strong>YARIŞI BAŞLAT</strong>
+              <small>60 saniye hazır mısın?</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Aktif Yarış Ekranı -->
+        <div id="raceActivePanel" class="hidden">
+          <div class="race-hud">
+            <div class="hud-pill timer-pill" id="raceTimerPill">
+              <span aria-hidden="true">⏱️</span>
+              <strong id="raceTimeLeft">60</strong> sn
+            </div>
+            <div class="hud-pill score-pill">
+              <span>Puan:</span>
+              <strong id="raceScore">0</strong>
+            </div>
+            <div class="hud-pill counts-pill">
+              <span class="good-count">✓ <strong id="raceCorrect">0</strong></span>
+              <span class="bad-count">✕ <strong id="raceWrong">0</strong></span>
+            </div>
+          </div>
+
+          <div class="timer-bar-track" aria-hidden="true">
+            <div class="timer-bar-fill" id="raceTimerBar"></div>
+          </div>
+
+          <div class="question-card race-q-card">
+            <span class="question-tag">Süreli Yarış</span>
+            <div class="question-prompt" id="raceQuestionPrompt">6 × 7 = ?</div>
+          </div>
+
+          <div id="raceOptionsGrid" class="options-grid"></div>
+          <div id="raceFlashFeedback" class="race-flash hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- Sonuç Ekranı -->
+        <div id="raceResultPanel" class="center-panel-card hidden">
+          <div id="raceNewRecordBadge" class="new-record-pill hidden">🎉 YENİ REKOR!</div>
+          <h2 class="panel-title">🏁 Yarış Tamamlandı!</h2>
+          <p class="panel-desc" id="raceResultMessage">Harika bir performans!</p>
+
+          <div class="result-stats-grid">
+            <div class="result-stat-box">
+              <span>Toplam Puan</span>
+              <strong id="resTotalScore">0</strong>
+            </div>
+            <div class="result-stat-box">
+              <span>Doğru Cevap</span>
+              <strong id="resCorrect">0</strong>
+            </div>
+            <div class="result-stat-box">
+              <span>Yanlış Cevap</span>
+              <strong id="resWrong">0</strong>
+            </div>
+            <div class="result-stat-box highlight">
+              <span>En Yüksek Puan</span>
+              <strong id="resHighScore">0</strong>
+            </div>
+          </div>
+
+          <div class="result-actions-row">
+            <button type="button" id="btnRaceRetry" class="primary-btn">🔄 Yeniden Oyna</button>
+            <button type="button" id="btnRaceHome" class="secondary-action-btn">🏠 Ana Ekrana Dön</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EKSİKLERİMİ ÇALIŞ -->
+      <section id="view-mistakes" class="view" aria-label="Eksiklerimi Çalış">
+        <div class="view-top-bar">
+          <div>
+            <h2 class="view-title">🧩 Eksiklerimi Çalış</h2>
+            <p class="view-subtitle">Yanlış cevaplanan işlemler burada toplanır. Arka arkaya doğru çözdükçe ustalaşırsın!</p>
+          </div>
+          <button type="button" id="btnStartMistakesPractice" class="primary-btn">
+            🎯 Eksikleri Çalışmaya Başla
+          </button>
+        </div>
+
+        <div id="mistakesEmptyState" class="center-panel-card hidden">
+          <span class="big-emoji" aria-hidden="true">🌟</span>
+          <h3 class="panel-title">Harika Gidiyorsun!</h3>
+          <p class="panel-desc">Şu anda tekrar etmen gereken eksik bir çarpım işlemi bulunmuyor. Alıştırma yaparak kendini geliştirmeye devam edebilirsin.</p>
+          <button type="button" id="btnMistakeGoPractice" class="primary-btn">🚀 Alıştırmaya Git</button>
+        </div>
+
+        <div id="mistakesListGrid" class="mistakes-grid"></div>
+      </section>
+
+      <!-- 6. BAŞARILARIM -->
+      <section id="view-achievements" class="view" aria-label="Başarılarım">
+        <div class="view-top-bar">
+          <div>
+            <h2 class="view-title">🏅 Başarılarım</h2>
+            <p class="view-subtitle" id="achievementsSubtitle">İşte şimdiye kadarki matematik yolculuğun!</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="achievementsKpiGrid"></div>
+
+        <div class="achievements-columns">
+          <div class="panel-box">
+            <h3 class="box-title">📊 Tablo Bazında Başarı Durumu</h3>
+            <div id="tableProgressList" class="table-progress-list"></div>
+          </div>
+
+          <div class="achievements-right-col">
+            <div class="panel-box">
+              <h3 class="box-title">🏆 Rozetlerim</h3>
+              <div id="badgesGrid" class="badges-grid"></div>
+            </div>
+
+            <div class="panel-box">
+              <h3 class="box-title">🔍 En Çok Zorlanılan İşlemler</h3>
+              <div id="hardestOpsList" class="hardest-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. AYARLAR -->
+      <section id="view-settings" class="view" aria-label="Ayarlar">
+        <div class="view-top-bar">
+          <div>
+            <h2 class="view-title">⚙️ Ayarlar</h2>
+            <p class="view-subtitle">Uygulamayı kendine göre kişiselleştir.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Çocuk Adı -->
+          <div class="panel-box">
+            <h3 class="box-title">👤 Senin Adın</h3>
+            <p class="setting-help">Uygulamadaki tüm karşılama ve tebrik mesajlarında bu isim görünür.</p>
+            <div class="name-input-row">
+              <input type="text" id="settingsNameInput" class="text-input" maxlength="20" placeholder="Adını yaz..." aria-label="Çocuğun adı">
+              <button type="button" id="btnSaveName" class="primary-btn">Kaydet</button>
+            </div>
+            <div class="quick-names-row" aria-label="Örnek isimler">
+              <button type="button" class="chip-btn" data-quickname="Gökçe">Gökçe</button>
+              <button type="button" class="chip-btn" data-quickname="Ege">Ege</button>
+              <button type="button" class="chip-btn" data-quickname="Deniz">Deniz</button>
+              <button type="button" class="chip-btn" data-quickname="Elif">Elif</button>
+              <button type="button" class="chip-btn" data-quickname="Mert">Mert</button>
+            </div>
+          </div>
+
+          <!-- Tema Seçimi -->
+          <div class="panel-box">
+            <h3 class="box-title">🎨 Tema Seçimi</h3>
+            <p class="setting-help">Sevdiğin renk dünyasını seç. Değişiklik anında uygulanır.</p>
+            <div id="themeSelectorGrid" class="theme-grid"></div>
+          </div>
+
+          <!-- Ses & Cevap Yöntemi -->
+          <div class="panel-box">
+            <h3 class="box-title">🔊 Ses ve Oyun Tercihleri</h3>
+            <div class="setting-row">
+              <div>
+                <strong>Sesli Okuma ve Geri Bildirim</strong>
+                <p class="setting-help">Tabloları ve tebrik mesajlarını tarayıcı sesiyle okur.</p>
+              </div>
+              <button type="button" id="btnSettingsSoundToggle" class="toggle-pill" aria-pressed="false">Kapalı</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <strong>Varsayılan Cevap Yöntemi</strong>
+                <p class="setting-help">Alıştırmalarda seçenekli veya yazarak cevaplama seç.</p>
+              </div>
+              <div class="segmented-group" role="group" aria-label="Cevap yöntemi">
+                <button type="button" class="seg-btn" data-inputmode="mc" id="setModeMc">4 Seçenekli</button>
+                <button type="button" class="seg-btn" data-inputmode="write" id="setModeWrite">Cevap Yazma</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- İstatistik Özeti ve Sıfırlama -->
+          <div class="panel-box">
+            <h3 class="box-title">📈 İstatistikler ve Veri Yönetimi</h3>
+            <div id="settingsStatsSummary" class="settings-stats-box"></div>
+            <div class="settings-actions-row">
+              <button type="button" id="btnSettingsViewAchievements" class="secondary-action-btn">🏅 Başarılarımı Gör</button>
+              <button type="button" id="btnOpenResetModal" class="danger-btn">🗑️ Verileri Sıfırla</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- İLK KULLANIM KARŞILAMA PENCERESİ -->
+  <div id="modalWelcome" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+    <div class="modal-card welcome-card">
+      <div class="owl-wrapper owl-medium" id="welcomeOwl" aria-hidden="true"></div>
+      <h2 id="welcomeModalTitle" class="modal-title">Merhaba! Seni nasıl çağıralım?</h2>
+      <p class="modal-desc">Matematik Ustası dünyasına hoş geldin! Adını yaz veya seç, hemen başlayalım.</p>
+      <input type="text" id="welcomeNameInput" class="text-input welcome-input" maxlength="20" value="Gökçe" aria-label="Adın">
+      <div class="quick-names-row centered">
+        <button type="button" class="chip-btn" data-welcomename="Gökçe">Gökçe</button>
+        <button type="button" class="chip-btn" data-welcomename="Ege">Ege</button>
+        <button type="button" class="chip-btn" data-welcomename="Deniz">Deniz</button>
+        <button type="button" class="chip-btn" data-welcomename="Elif">Elif</button>
+        <button type="button" class="chip-btn" data-welcomename="Mert">Mert</button>
+      </div>
+      <button type="button" id="btnWelcomeFinish" class="cta-start-btn compact-cta">
+        <span class="cta-icon" aria-hidden="true">✨</span>
+        <span class="cta-texts">
+          <strong>Başlayalım!</strong>
+          <small>Eğlenerek öğren, öğrenerek güçlen!</small>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HAKKINDA PENCERESİ -->
+  <div id="modalAbout" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-card about-card">
+      <button type="button" id="btnCloseAbout" class="modal-close-btn" aria-label="Pencereyi kapat">✕</button>
+      <div class="about-header">
+        <img src="./icons/icon-192.png" alt="Matematik Ustası" width="64" height="64" class="about-logo">
+        <div>
+          <h2 id="aboutModalTitle" class="modal-title">MATEMATİK USTASI</h2>
+          <p class="about-subtitle" id="aboutSubtitle">Gökçe'nin Matematik Dünyası</p>
+          <p class="about-slogan">"Eğlenerek öğren, öğrenerek güçlen!"</p>
+        </div>
+      </div>
+
+      <p class="about-desc">
+        Bu uygulama, çocukların matematik becerilerini geliştirmek ve çarpım tablosunu eğlenerek öğrenmelerini sağlamak amacıyla hazırlanmış ücretsiz bir eğitim uygulamasıdır.
+      </p>
+
+      <div class="about-dev-box">
+        <p class="dev-heading">Geliştiren:</p>
+        <p class="dev-name"><strong>Fatih PATIR</strong></p>
+        <p class="dev-role">Bilişim Teknolojileri Öğretmeni</p>
+        <p class="dev-credit"><strong>Fatih PATIR tarafından geliştirilmiştir.</strong></p>
+      </div>
+
+      <dl class="about-meta-list" id="aboutMetaList"></dl>
+
+      <div class="about-footer">
+        <span id="aboutVersionCopy">Sürüm: v1.0.0 · © 2026 Matematik Ustası</span>
+        <a id="btnGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="secondary-action-btn hidden">
+          GitHub'da Görüntüle ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERİ SIFIRLAMA ONAY PENCERESİ -->
+  <div id="modalReset" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle" class="modal-title">⚠️ Verileri Sıfırla</h2>
+      <p class="modal-desc">
+        Tüm yıldızların, rozetlerin, süreli yarış rekorun, eksik soruların ve istatistiklerin silinecek. Bu işlem geri alınamaz. Devam etmek istiyor musun?
+      </p>
+      <div class="modal-actions-row">
+        <button type="button" id="btnCancelReset" class="secondary-action-btn">Vazgeç</button>
+        <button type="button" id="btnConfirmReset" class="danger-btn">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROZET KUTLAMA BİLDİRİMİ -->
+  <div id="badgeToast" class="badge-toast hidden" role="status" aria-live="polite">
+    <span class="toast-icon" id="badgeToastIcon" aria-hidden="true">🏅</span>
+    <div>
+      <strong>Yeni Rozet Kazandın!</strong>
+      <p id="badgeToastName">İlk Adım</p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
